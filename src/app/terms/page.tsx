@@ -1,10 +1,12 @@
+import { pageMetadata } from "@/data/site";
 import type { Metadata } from "next";
 import { BRAND_INFO } from "@/data/company";
 
-export const metadata: Metadata = {
-  title: "Terms of Use",
-  description: "Terms of use and colour representation disclaimers for Amber Paints.",
-};
+export const metadata: Metadata = pageMetadata(
+  "/terms",
+  "Terms of Use",
+  "Terms of use and colour representation disclaimers for Amber Paints.",
+);
 
 export default function TermsPage() {
   return (
@@ -23,9 +25,9 @@ export default function TermsPage() {
             trial sample pot before bulk tinting.
           </p>
           <p>
-            Paint coverage figures and calculator estimates assume sound, properly primed
-            surfaces under normal application conditions. Porous or textured masonry may
-            require additional litres.
+            Paint coverage figures assume sound, properly primed surfaces under
+            normal application conditions. Porous or textured masonry may require
+            additional litres.
           </p>
         </div>
       </div>

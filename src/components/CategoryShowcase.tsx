@@ -3,78 +3,77 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
-import { PRODUCT_CATEGORIES } from "@/data/products";
-
-const CATEGORY_IMAGES: Record<string, string> = {
-  "interior-emulsions": "/images/hero-bedroom.jpg",
-  "exterior-emulsions": "/images/exterior-villa.jpg",
-  primers: "/images/amber-buckets.jpg",
-  waterproofing: "/images/exterior-villa.jpg",
-  enamels: "/images/amber-buckets.jpg",
-  "wood-coatings": "/images/hero-interior.jpg",
-  thinners: "/images/amber-buckets.jpg",
-};
+import { ArrowRight, ChevronDown } from "lucide-react";
+import { PRODUCT_CATEGORIES, type CategorySlug } from "@/data/products";
 
 export function CategoryShowcase() {
-  const [activeSlug, setActiveSlug] = useState(PRODUCT_CATEGORIES[0].slug);
+  const [activeSlug, setActiveSlug] = useState<CategorySlug>(PRODUCT_CATEGORIES[0].slug);
 
   const activeCategory =
     PRODUCT_CATEGORIES.find((c) => c.slug === activeSlug) ?? PRODUCT_CATEGORIES[0];
-  const previewImage = CATEGORY_IMAGES[activeCategory.slug] ?? activeCategory.image;
 
   return (
     <section className="py-18 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="grid grid-cols-1 items-start gap-7 lg:grid-cols-12 lg:gap-16">
           {/* Left Sticky Header + Live Category Preview */}
           <div className="lg:sticky lg:top-28 lg:col-span-5">
-            <p className="text-xs font-semibold tracking-[0.18em] text-primary uppercase">
-              Product Categories
-            </p>
-            <h2 className="mt-2 font-serif text-3xl font-semibold text-foreground sm:text-4xl">
-              Seven paint lines crafted for every surface
+            <h2 className="font-serif text-xl font-semibold text-foreground">
+              Categories
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">
-              Select any category to explore washable interiors, weatherproof
-              exteriors, primers, waterproofing, enamels, wood PU, and thinners.
-            </p>
 
-            {/* Clean Visual Preview */}
-            <div className="mt-8 overflow-hidden rounded-2xl border border-border-subtle bg-surface-muted">
-              <div className="relative aspect-[4/3] w-full">
+            <Link href={`/products/category/${activeSlug}`} className="mt-6 hidden scroll-mt-24 overflow-hidden rounded-2xl border border-border-subtle bg-white lg:block">
+              <div className="relative aspect-square w-full">
                 <Image
-                  src={previewImage}
-                  alt={activeCategory.name}
+                  src={activeCategory.image}
+                  alt=""
                   fill
-                  sizes="(max-width: 1024px) 100vw, 40vw"
-                  className="object-cover transition-opacity duration-300"
+                  loading="lazy"
+                  sizes="(min-width: 1280px) 476px, 38vw"
+                  className="object-contain"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
-                <div className="absolute inset-x-5 bottom-5 text-white">
-                  <span className="text-[11px] font-semibold tracking-wider text-amber-300 uppercase">
-                    {activeCategory.highlightMetric}
-                  </span>
-                  <p className="mt-0.5 font-serif text-2xl font-semibold">
-                    {activeCategory.name}
-                  </p>
-                  <p className="mt-0.5 text-xs text-stone-200 line-clamp-1">
-                    For: {activeCategory.surface}
-                  </p>
-                </div>
               </div>
-            </div>
+              <div className="flex items-center justify-between gap-3 border-t border-border-subtle px-5 py-4">
+                <div>
+                  <p className="font-serif text-xl font-semibold">{activeCategory.name}</p>
+                  <p className="text-sm text-primary">{activeCategory.surface}</p>
+                </div>
+                <ArrowRight className="size-5 shrink-0 text-accent" />
+              </div>
+            </Link>
           </div>
 
-          {/* Right Equal 7-Category Directory */}
+          {/* Category directory */}
           <div className="lg:col-span-7">
-            <div className="divide-y divide-border-subtle border-y border-border-subtle">
+            <div className="divide-y divide-border-subtle border-y border-border-subtle lg:hidden">
+              {PRODUCT_CATEGORIES.map((cat) => (
+                <details key={cat.slug} name="coating-category" className="group scroll-mt-24">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-4 [&::-webkit-details-marker]:hidden">
+                    <span>
+                      <span className="block font-serif text-xl leading-tight font-semibold group-open:text-accent">{cat.name}</span>
+                      <span className="mt-1 block text-sm text-primary">{cat.highlightMetric}</span>
+                    </span>
+                    <ChevronDown className="size-10 shrink-0 rounded-full border border-border-subtle p-2.5 transition-transform group-open:rotate-180 group-open:bg-accent group-open:text-white" />
+                  </summary>
+                  <Link href={`/products/category/${cat.slug}`} className="block pb-4">
+                    <div className="relative mx-auto aspect-square max-w-md overflow-hidden rounded-2xl bg-white">
+                      <Image src={cat.image} alt={cat.highlightMetric} fill sizes="(max-width: 480px) 92vw, 448px" className="object-contain" />
+                    </div>
+                    <p className="mt-4 text-sm text-ink-muted">{cat.tagline}</p>
+                    <span className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent">
+                      View products <ArrowRight className="size-4" />
+                    </span>
+                  </Link>
+                </details>
+              ))}
+            </div>
+            <div className="hidden divide-y divide-border-subtle border-y border-border-subtle lg:block">
               {PRODUCT_CATEGORIES.map((cat) => {
                 const isActive = cat.slug === activeSlug;
                 return (
                   <Link
                     key={cat.slug}
-                    href={`/products?category=${cat.slug}`}
+                    href={`/products/category/${cat.slug}`}
                     onMouseEnter={() => setActiveSlug(cat.slug)}
                     onFocus={() => setActiveSlug(cat.slug)}
                     className={`group flex items-center justify-between gap-4 px-4 py-5 transition-colors duration-200 sm:px-6 ${
@@ -118,7 +117,7 @@ export function CategoryShowcase() {
                 href="/products"
                 className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:text-accent-hover"
               >
-                View all 14 products <ArrowRight className="h-4 w-4" />
+                View all products <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
           </div>

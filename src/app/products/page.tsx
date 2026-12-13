@@ -1,12 +1,13 @@
+import { pageMetadata } from "@/data/site";
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { ProductsCatalogClient } from "@/components/ProductsCatalogClient";
 
-export const metadata: Metadata = {
-  title: "Products",
-  description:
-    "Explore Amber Paints interior emulsions, exterior emulsions, primers, waterproofing systems, enamels, wood coatings, and thinners.",
-};
+export const metadata: Metadata = pageMetadata(
+  "/products",
+  "Products",
+  "Explore Amber Paints emulsions, cement primers, epoxy coatings, industrial enamels, synthetic finishes and tile coatings.",
+);
 
 export default function ProductsPage() {
   return (

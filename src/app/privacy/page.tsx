@@ -1,10 +1,12 @@
+import { pageMetadata } from "@/data/site";
 import type { Metadata } from "next";
 import { BRAND_INFO } from "@/data/company";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description: "Privacy practices for Amber Paints enquiries and website visitors.",
-};
+export const metadata: Metadata = pageMetadata(
+  "/privacy",
+  "Privacy Policy",
+  "Privacy practices for Amber Paints enquiries and website visitors.",
+);
 
 export default function PrivacyPage() {
   return (

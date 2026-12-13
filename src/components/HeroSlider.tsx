@@ -3,16 +3,15 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, MessageCircle } from "lucide-react";
-import { getWhatsAppUrl } from "@/data/company";
+import { ArrowRight } from "lucide-react";
 
 export interface HeroSlide {
   id: string;
   image: string;
   alt: string;
-  eyebrow: string;
-  headline: string;
-  subtitle: string;
+  position: string;
+  lineOne: string;
+  lineTwoItalic: string;
   ctaLabel: string;
   ctaHref: string;
 }
@@ -20,56 +19,53 @@ export interface HeroSlide {
 const DEFAULT_SLIDES: HeroSlide[] = [
   {
     id: "interior",
-    image: "/images/hero-interior.jpg",
-    alt: "Modern living room interior painted with Amber Paints washable emulsions",
-    eyebrow: "Amber Paints · Interior Emulsions",
-    headline: "Quality Paints Built for Every Wall.",
-    subtitle:
-      "Washable low-VOC interior emulsions crafted for calm, durable rooms that stay fresh for years.",
-    ctaLabel: "Explore Interior Paints",
-    ctaHref: "/products?category=interior-emulsions",
+    image: "/images/hero-lounge.webp",
+    alt: "Sunlit teal living room with a curved ivory sofa and ochre chair",
+    position: "44% 50%",
+    lineOne: "Pure Colour,",
+    lineTwoItalic: "Lasting Walls.",
+    ctaLabel: "Explore Paints",
+    ctaHref: "/products/category/interior-emulsions",
   },
   {
     id: "exterior",
-    image: "/images/exterior-villa.jpg",
-    alt: "Contemporary residence exterior protected by Amber WeatherGuard coatings",
-    eyebrow: "Amber Paints · Exterior Protection",
-    headline: "Monsoon & UV Shield That Endures.",
-    subtitle:
-      "Silicone-armored exterior finishes engineered to repel heavy rain, fungal algae, and harsh sun fade.",
-    ctaLabel: "Explore Exterior Paints",
-    ctaHref: "/products?category=exterior-emulsions",
+    image: "/images/hero-villa.webp",
+    alt: "Terracotta villa framed by palms after rain",
+    position: "53% 50%",
+    lineOne: "Every Monsoon,",
+    lineTwoItalic: "Effortlessly Shielded.",
+    ctaLabel: "Exterior Range",
+    ctaHref: "/products/category/exterior-emulsions",
   },
   {
-    id: "bedroom",
-    image: "/images/hero-bedroom.jpg",
-    alt: "Sunlit contemporary bedroom painted in soft sage and warm limestone matte walls",
-    eyebrow: "Amber Paints · Ultra-Low VOC",
-    headline: "Breathable Finishes Safe for Homes.",
-    subtitle:
-      "Zero added lead or harsh fumes—curated matte and velvet silk shades ready for same-day living.",
-    ctaLabel: "Browse Colour Shades",
+    id: "suite",
+    image: "/images/hero-suite.webp",
+    alt: "Burgundy bedroom with an arched wall and brass pendant",
+    position: "40% 50%",
+    lineOne: "Breathe Easy,",
+    lineTwoItalic: "Live in Colour.",
+    ctaLabel: "Browse Shades",
     ctaHref: "/shades",
-  },
-  {
-    id: "brand",
-    image: "/images/amber-buckets.jpg",
-    alt: "Amber Paints branded 20L and 4L architectural paint buckets",
-    eyebrow: "Amber Paints · 1L to 20L Packs",
-    headline: "Trusted Colour, Direct From Our Plant.",
-    subtitle:
-      "1,400+ computerized shades across emulsions, primers, waterproofing, enamels, and wood PU coatings.",
-    ctaLabel: "Browse All Products",
-    ctaHref: "/products",
   },
 ];
 
 export function HeroSlider({ slides = DEFAULT_SLIDES }: { slides?: HeroSlide[] }) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [prepared, setPrepared] = useState(() => new Set([0]));
   const [isPaused, setIsPaused] = useState(false);
   const touchStartX = useRef<number | null>(null);
 
   const count = slides.length;
+
+  // Prepare only the following slide, after the visible image gets a head start.
+  useEffect(() => {
+    if (count < 2 || isPaused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timeout = window.setTimeout(() => {
+      const next = (activeIndex + 1) % count;
+      setPrepared((previous) => previous.has(next) ? previous : new Set(previous).add(next));
+    }, 1400);
+    return () => window.clearTimeout(timeout);
+  }, [activeIndex, count, isPaused]);
 
   const goNext = useCallback(() => {
     setActiveIndex((prev) => (prev + 1) % count);
@@ -86,8 +82,24 @@ export function HeroSlider({ slides = DEFAULT_SLIDES }: { slides?: HeroSlide[] }
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReduced) return;
 
-    const timer = setInterval(goNext, 5000);
-    return () => clearInterval(timer);
+    // Start the first full interval once the opening animation clears.
+    let timer: number | undefined;
+    const start = () => { timer = window.setInterval(goNext, 3000); };
+    const intro = document.querySelector('[aria-label="Amber Paints intro animation"]');
+    if (!intro) {
+      start();
+      return () => window.clearInterval(timer);
+    }
+    const observer = new MutationObserver(() => {
+      if (intro.isConnected) return;
+      observer.disconnect();
+      start();
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+    return () => {
+      observer.disconnect();
+      window.clearInterval(timer);
+    };
   }, [isPaused, count, goNext]);
 
   const handleTouchStart = (e: React.TouchEvent) => {
@@ -110,11 +122,6 @@ export function HeroSlider({ slides = DEFAULT_SLIDES }: { slides?: HeroSlide[] }
     else if (e.key === "ArrowLeft") goPrev();
   };
 
-  const activeSlide = slides[activeIndex] ?? slides[0];
-  const whatsappUrl = getWhatsAppUrl(
-    `Hello Amber Paints! I saw "${activeSlide.headline}" and would like product pricing & dealer details.`
-  );
-
   return (
     <section
       aria-label="Featured Amber Paints showcase"
@@ -122,64 +129,58 @@ export function HeroSlider({ slides = DEFAULT_SLIDES }: { slides?: HeroSlide[] }
       onKeyDown={handleKeyDown}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
-      onFocus={() => setIsPaused(true)}
+      onFocus={(event) => setIsPaused(event.target.matches(":focus-visible"))}
       onBlur={() => setIsPaused(false)}
-      className="relative min-h-[82vh] w-full overflow-hidden bg-[#181614] text-white focus:outline-none"
+      className="relative h-dvh min-h-[580px] w-full overflow-hidden bg-[#181614] text-white focus:outline-none"
     >
-      {/* Horizontal Multi-Image Sliding Track */}
-      <div
-        className="flex h-full min-h-[82vh] w-full transition-transform duration-700 ease-out"
-        style={{ transform: `translateX(-${activeIndex * 100}%)` }}
-      >
+      <div className="relative h-full">
         {slides.map((slide, idx) => (
           <div
             key={slide.id}
             aria-hidden={idx !== activeIndex}
-            className="relative flex min-h-[82vh] w-full shrink-0 items-end sm:items-center"
+            className={`absolute inset-0 flex items-center justify-center transition-opacity duration-700 ease-in-out ${idx === activeIndex ? "z-10 opacity-100" : "pointer-events-none opacity-0"}`}
           >
-            <Image
-              src={slide.image}
-              alt={slide.alt}
-              fill
-              priority={idx === 0}
-              sizes="100vw"
-              className="object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/35 to-black/20 sm:bg-gradient-to-r sm:from-black/72 sm:via-black/35 sm:to-transparent" />
+            {(idx === activeIndex || prepared.has(idx)) && (
+              <Image
+                src={slide.image}
+                alt={slide.alt}
+                fill
+                preload={idx === 0}
+                fetchPriority={idx === activeIndex ? "high" : "low"}
+                sizes="100vw"
+                style={{ objectPosition: slide.position }}
+                className="object-cover"
+              />
+            )}
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(20,9,12,0.37)_0%,rgba(20,9,12,0.24)_32%,transparent_78%),linear-gradient(to_top,rgba(0,0,0,0.34),transparent_30%)]" />
 
-            <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pt-28 pb-16 sm:px-6 lg:py-24">
-              <div className="max-w-xl">
-                <p className="text-xs font-semibold tracking-[0.22em] text-amber-300 uppercase">
-                  {slide.eyebrow}
-                </p>
-                <h1 className="mt-3 font-serif text-4xl leading-[1.08] font-semibold tracking-tight text-white sm:text-6xl">
-                  {slide.headline}
+            <div className="relative z-10 mx-auto w-full max-w-5xl px-4 text-center sm:px-6">
+              <div className="flex flex-col items-center">
+                {/* Accent line */}
+                <span className="mb-6 h-px w-12 bg-white/80" aria-hidden="true" />
+
+                {/* Mixed Roman + Italic Editorial Display Lockup */}
+                <h1
+                  className="font-serif font-semibold tracking-[-0.025em] text-white drop-shadow-xs"
+                  style={{ fontSize: "clamp(2.75rem, 6.4vw, 5.5rem)", lineHeight: 0.98 }}
+                >
+                  <span className="block">{slide.lineOne}</span>
+                  <span className="mt-1 block font-normal text-white">
+                    {slide.lineTwoItalic}
+                  </span>
                 </h1>
-                <p className="mt-4 text-base leading-relaxed text-stone-200 sm:text-lg">
-                  {slide.subtitle}
-                </p>
-                <div className="mt-8 flex flex-wrap items-center gap-4">
-                  <Link
-                    href={slide.ctaHref}
-                    tabIndex={idx === activeIndex ? 0 : -1}
-                    className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-white px-7 text-xs font-semibold tracking-wider text-foreground uppercase transition-colors hover:bg-amber-400"
-                  >
-                    {slide.ctaLabel}
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
-                  <a
-                    href={whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    tabIndex={idx === activeIndex ? 0 : -1}
-                    className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-white/60 bg-black/30 px-6 text-xs font-semibold tracking-wider text-white uppercase backdrop-blur-xs transition-colors hover:border-[#15803D] hover:bg-[#15803D]"
-                  >
-                    <MessageCircle className="h-4 w-4" />
-                    Order on WhatsApp
-                  </a>
-                </div>
+
+                {/* Frosted Glass Pill CTA with Circular Arrow Coin */}
+                <Link
+                  href={slide.ctaHref}
+                  tabIndex={idx === activeIndex ? 0 : -1}
+                  className="group mt-9 inline-flex min-h-[52px] items-center gap-4 rounded-full border border-white/50 bg-black/30 py-1.5 pr-2 pl-6 text-xs font-semibold tracking-[0.16em] text-white uppercase backdrop-blur-md transition-all duration-300 hover:border-white hover:bg-white hover:text-foreground"
+                >
+                  <span>{slide.ctaLabel}</span>
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-foreground transition-colors duration-300 group-hover:bg-accent group-hover:text-white">
+                    <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+                  </span>
+                </Link>
               </div>
             </div>
           </div>

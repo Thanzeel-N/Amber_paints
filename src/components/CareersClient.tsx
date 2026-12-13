@@ -54,7 +54,7 @@ export function CareersClient() {
             <div>
               <p className="font-bold">Application received for {submittedRole}</p>
               <p className="mt-0.5 text-sm text-emerald-900">
-                Our talent team in Palakkad will review your profile and reach out
+                Our team in Manjeri will review your profile and reach out
                 within 5 business days.
               </p>
             </div>

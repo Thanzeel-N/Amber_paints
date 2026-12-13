@@ -1,14 +1,15 @@
+import { pageMetadata } from "@/data/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { BLOG_POSTS } from "@/data/blog";
 
-export const metadata: Metadata = {
-  title: "Inspiration & Guides",
-  description:
-    "Explore interior colour psychology, monsoon exterior maintenance tips, wood coating comparisons, and painting coverage guides.",
-};
+export const metadata: Metadata = pageMetadata(
+  "/blog",
+  "Inspiration & Guides",
+  "Explore interior colour psychology, monsoon exterior maintenance tips, wood coating comparisons, and painting coverage guides.",
+);
 
 export default function BlogIndexPage() {
   return (

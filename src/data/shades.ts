@@ -11,10 +11,11 @@ export interface ColorShade {
   name: string;
   hex: string;
   family: ColorFamily;
-  lrv: number; // Light Reflectance Value (0-100)
+  lrv?: number; // Light Reflectance Value (0-100)
   recommendedUse: "Interior" | "Exterior" | "Interior & Exterior";
   mood: string;
-  trimPairing: { name: string; code: string; hex: string };
+  trimPairing?: { name: string; code: string; hex: string };
+  brochure?: boolean;
   trending?: boolean;
 }
 
@@ -28,6 +29,31 @@ export const COLOR_FAMILIES: ColorFamily[] = [
 ];
 
 export const COLOR_SHADES: ColorShade[] = [
+  // Digital samples from the cover and pages 2, 4 and 5 of the Amber brochure.
+  {
+    code: "cover-red", name: "Cabin Red", hex: "#99252A", family: "Terracotta & Clay",
+    recommendedUse: "Exterior", brochure: true, mood: "The red timber façade on the brochure cover.",
+  },
+  {
+    code: "cover-blue", name: "Harbour Blue", hex: "#0B75A5", family: "Coastal Blues",
+    recommendedUse: "Exterior", brochure: true, mood: "The blue waterfront cabin on the brochure cover.",
+  },
+  {
+    code: "cover-yellow", name: "Sunshine Yellow", hex: "#F2C238", family: "Amber & Ochre",
+    recommendedUse: "Exterior", brochure: true, mood: "The yellow cabin on the brochure cover.",
+  },
+  {
+    code: "classic-pink", name: "Classic Rose", hex: "#D46FB5", family: "Terracotta & Clay",
+    recommendedUse: "Interior", brochure: true, mood: "The pink wall in the Exotica Classic living room.",
+  },
+  {
+    code: "regular-gold", name: "Golden Ochre", hex: "#E6B75F", family: "Amber & Ochre",
+    recommendedUse: "Interior", brochure: true, mood: "The warm gold of the Exotica Regular reading corner.",
+  },
+  {
+    code: "roller-green", name: "Leaf Green", hex: "#489547", family: "Botanical Greens",
+    recommendedUse: "Interior & Exterior", brochure: true, mood: "Green from the roller on the company overview page.",
+  },
   // Amber & Ochre
   {
     code: "AMB-101",

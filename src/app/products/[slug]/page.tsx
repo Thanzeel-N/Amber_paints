@@ -1,9 +1,10 @@
+import { pageMetadata } from "@/data/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowLeft, CheckCircle2, ShieldCheck } from "lucide-react";
-import { PRODUCTS, getProductBySlug } from "@/data/products";
+import { PRODUCT_CATEGORIES, PRODUCTS, getProductBySlug, inCategory } from "@/data/products";
 import { ProductDetailInteractive } from "@/components/ProductDetailInteractive";
 import { ProductCard } from "@/components/ProductCard";
 
@@ -19,10 +20,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const product = getProductBySlug(slug);
   if (!product) return { title: "Product Not Found" };
-  return {
-    title: product.name,
-    description: product.tagline,
-  };
+  return pageMetadata(`/products/${slug}`, product.name, product.description, product.image);
 }
 
 export default async function ProductDetailPage({
@@ -35,7 +33,7 @@ export default async function ProductDetailPage({
   if (!product) notFound();
 
   const related = PRODUCTS.filter(
-    (p) => p.slug !== product.slug && p.category === product.category
+    (p) => p.slug !== product.slug && (inCategory(p, product.category) || (product.alsoIn && inCategory(p, product.alsoIn)))
   ).slice(0, 3);
   const fallbackRelated =
     related.length > 0
@@ -44,13 +42,10 @@ export default async function ProductDetailPage({
 
   const specs = [
     { label: "Surface Suitability", value: product.surfaceType },
-    { label: "Finish / Sheen", value: product.finish },
-    { label: "Coverage Rate", value: `${product.coverageSqFtPerLitre} sq.ft / L / coat` },
-    { label: "Recommended Coats", value: `${product.recommendedCoats} Coats` },
-    { label: "Touch Dry Time", value: product.dryTime },
-    { label: "Recoat Window", value: product.recoatWindow },
-    { label: "Dilution Guide", value: product.dilution },
-    { label: "VOC / Safety Profile", value: product.vocLevel },
+    { label: "Coating", value: product.finish },
+    { label: "Division", value: product.division },
+    { label: "Manufacturer", value: "Procoats Paint Industry, Manjeri" },
+    ...(product.label ? [{ label: "Pack shown on label", value: product.label === "duroxy" ? "4 L" : "1 L" }] : []),
   ];
 
   return (
@@ -66,7 +61,7 @@ export default async function ProductDetailPage({
           </Link>
           <span>/</span>
           <Link
-            href={`/products?category=${product.category}`}
+            href={`/products/category/${product.category}`}
             className="hover:text-accent"
           >
             {product.categoryLabel}
@@ -82,12 +77,12 @@ export default async function ProductDetailPage({
               src={product.image}
               alt={product.name}
               fill
-              priority
+              preload
               sizes="(max-width: 1024px) 100vw, 42vw"
-              className="object-cover"
+              className="object-contain"
             />
             <span className="absolute top-4 left-4 bg-foreground/90 px-3 py-1.5 font-mono text-[10px] font-semibold tracking-wider text-white uppercase">
-              {product.warranty}
+              {product.division}
             </span>
           </div>
 
@@ -116,10 +111,10 @@ export default async function ProductDetailPage({
         <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
           <div className="border border-border-subtle bg-surface p-6 sm:p-8 lg:col-span-7">
             <p className="font-mono text-[11px] font-semibold tracking-widest text-accent uppercase">
-              Architectural Datasheet
+              Product details
             </p>
             <h2 className="mt-1 font-serif text-3xl font-semibold text-foreground">
-              Technical Specifications
+              Surface & coating
             </h2>
             <dl className="mt-6 grid grid-cols-1 divide-y divide-border-subtle border border-border-subtle sm:grid-cols-2 sm:divide-x">
               {specs.map((spec) => (
@@ -133,6 +128,14 @@ export default async function ProductDetailPage({
                 </div>
               ))}
             </dl>
+            <div className="mt-6 space-y-3">
+              <h3 className="font-serif text-xl font-semibold">Compare the range</h3>
+              {[product.category, ...(product.alsoIn ? [product.alsoIn] : [])].map((slug) => (
+                <Link key={slug} href={`/products/category/${slug}`} className="block text-sm font-semibold text-accent hover:underline">
+                  {PRODUCT_CATEGORIES.find((c) => c.slug === slug)?.name} →
+                </Link>
+              ))}
+            </div>
           </div>
 
           <div className="space-y-6 lg:col-span-5">
@@ -150,7 +153,7 @@ export default async function ProductDetailPage({
               </ul>
             </div>
 
-            <div className="border border-border-subtle bg-surface p-6 sm:p-8">
+            {product.applicationSteps && (<div className="border border-border-subtle bg-surface p-6 sm:p-8">
               <h2 className="font-serif text-2xl font-semibold text-foreground">
                 Application Steps
               </h2>
@@ -164,14 +167,14 @@ export default async function ProductDetailPage({
                   </li>
                 ))}
               </ol>
-            </div>
+            </div>)}
           </div>
         </div>
 
         {/* Companion Products */}
         <section className="mt-16 border-t border-border-subtle pt-12">
           <h2 className="font-serif text-3xl font-semibold text-foreground">
-            Companion Formulations
+            Related products
           </h2>
           <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {fallbackRelated.map((item) => (

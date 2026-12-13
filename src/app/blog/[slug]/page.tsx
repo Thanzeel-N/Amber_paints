@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/data/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -18,10 +19,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = BLOG_POSTS.find((p) => p.slug === slug);
   if (!post) return { title: "Article Not Found" };
-  return {
-    title: post.title,
-    description: post.excerpt,
-  };
+  return pageMetadata(`/blog/${slug}`, post.title, post.excerpt, post.image);
 }
 
 export default async function BlogDetailPage({
@@ -62,7 +60,7 @@ export default async function BlogDetailPage({
             src={post.image}
             alt={post.title}
             fill
-            priority
+            preload
             sizes="(max-width: 1024px) 100vw, 896px"
             className="object-cover"
           />

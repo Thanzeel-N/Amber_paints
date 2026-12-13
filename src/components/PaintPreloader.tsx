@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 interface PaintBall {
@@ -42,8 +43,14 @@ export function PaintPreloader() {
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    if (prefersReduced) {
-      const t = setTimeout(() => setPhase("done"), 300);
+    let seen = false;
+    try {
+      seen = sessionStorage.getItem("amber-intro") === "seen";
+    } catch {
+      // Storage may be unavailable in private browsing.
+    }
+    if (prefersReduced || seen || !canvasRef.current?.getContext("2d")) {
+      const t = setTimeout(() => setPhase("done"), 0);
       return () => clearTimeout(t);
     }
 
@@ -87,7 +94,7 @@ export function PaintPreloader() {
     let ringAlpha = 0;
     let animId = 0;
     const startTime = performance.now();
-    const CONVERGE_MS = 680;
+    const CONVERGE_MS = 420;
 
     const spawnBlast = () => {
       blasted = true;
@@ -195,8 +202,8 @@ export function PaintPreloader() {
 
     animId = requestAnimationFrame(render);
 
-    const exitTimer = setTimeout(() => setPhase("exiting"), 2050);
-    const doneTimer = setTimeout(() => setPhase("done"), 2650);
+    const exitTimer = setTimeout(() => setPhase("exiting"), 1050);
+    const doneTimer = setTimeout(() => setPhase("done"), 1650);
 
     return () => {
       cancelAnimationFrame(animId);
@@ -206,12 +213,22 @@ export function PaintPreloader() {
     };
   }, []);
 
+  useEffect(() => {
+    if (phase === "done") {
+      try {
+        sessionStorage.setItem("amber-intro", "seen");
+      } catch {
+        // Viewing the site does not require storage.
+      }
+    }
+  }, [phase]);
+
   if (phase === "done") return null;
 
   return (
     <div
       aria-label="Amber Paints intro animation"
-      className={`fixed inset-0 z-50 flex items-center justify-center bg-[#12100E] transition-all duration-600 ease-out ${
+      className={`amber-intro fixed inset-0 z-50 flex items-center justify-center bg-white transition-all duration-600 ease-out ${
         phase === "exiting" ? "pointer-events-none opacity-0 scale-[1.02]" : "opacity-100"
       }`}
     >
@@ -225,19 +242,17 @@ export function PaintPreloader() {
             : "scale-75 opacity-0"
         }`}
       >
-        <p className="font-mono text-[11px] font-medium tracking-[0.38em] text-amber-400 uppercase">
+        <p className="font-mono text-[11px] font-medium tracking-[0.38em] text-accent uppercase">
           Architectural Coatings
         </p>
-        <h2 className="mt-2 font-serif text-4xl font-semibold tracking-[0.14em] text-white sm:text-6xl">
-          AMBER PAINTS
-        </h2>
-        <div className="mx-auto mt-4 h-0.5 w-14 bg-amber-500" />
+        <Image src="/amber-paints.svg" alt="Amber Paints" width={285} height={90} className="mx-auto mt-3 w-full max-w-[285px]" />
+        <div className="mx-auto mt-4 h-0.5 w-14 bg-accent" />
       </div>
 
       <button
         type="button"
         onClick={() => setPhase("done")}
-        className="absolute right-6 bottom-6 z-20 cursor-pointer px-3 py-1.5 font-mono text-[11px] tracking-widest text-stone-400 uppercase transition-colors hover:text-white"
+        className="absolute right-6 bottom-6 z-20 cursor-pointer px-3 py-1.5 font-mono text-[11px] tracking-widest text-primary uppercase transition-colors hover:text-accent"
       >
         Skip →
       </button>

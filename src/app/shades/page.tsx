@@ -1,12 +1,13 @@
+import { pageMetadata } from "@/data/site";
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { ShadeExplorerClient } from "@/components/ShadeExplorerClient";
 
-export const metadata: Metadata = {
-  title: "Colour Shade Catalogue",
-  description:
-    "Browse Amber Paints interior and exterior shade families with LRV ratings, trim pairings, and live wall colour previews.",
-};
+export const metadata: Metadata = pageMetadata(
+  "/shades",
+  "Exotica Colour Previews",
+  "Explore interior and exterior colour ideas and ask Amber Paints about Exotica tinting.",
+);
 
 export default function ShadesPage() {
   return (

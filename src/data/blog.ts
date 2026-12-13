@@ -24,8 +24,8 @@ export const BLOG_POSTS: BlogPost[] = [
     author: "Meera Nair, Lead Colour Consultant",
     excerpt:
       "How layered warm off-whites, honeyed ochres, and clay undertones create calmer daylight rooms that flatter natural timber and stone.",
-    image: "/images/hero-interior.jpg",
-    relatedProductSlug: "amber-luxe-silk-interior",
+    image: "/images/hero-interior.webp",
+    relatedProductSlug: "exotica-premium-interior",
     sections: [
       {
         heading: "Moving beyond cool gallery white",
@@ -50,8 +50,8 @@ export const BLOG_POSTS: BlogPost[] = [
     author: "Arjun Menon, Technical Coatings Engineer",
     excerpt:
       "Prevent algae streaks, parapet seepage, and flaking paint before heavy rains arrive with a proven three-step masonry coating system.",
-    image: "/images/exterior-villa.jpg",
-    relatedProductSlug: "amber-weatherguard-max-exterior",
+    image: "/images/exterior-villa.webp",
+    relatedProductSlug: "exotica-exterior",
     sections: [
       {
         heading: "Never skip pressure-washing & crack bridging",
@@ -62,7 +62,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "Why silicone-modified emulsions last longer",
         paragraphs: [
-          "Standard exterior paints gradually absorb surface moisture during weeks of continuous downpour. Amber WeatherGuard Max uses hydrophobic silicone cross-linking so droplets bead off immediately while allowing trapped interior vapor to breathe outward safely.",
+          "Standard exterior paints gradually absorb surface moisture during weeks of continuous downpour. Exotica Exterior Emulsion provides a washable acrylic finish that resists water and algae growth.",
         ],
       },
     ],
@@ -76,19 +76,19 @@ export const BLOG_POSTS: BlogPost[] = [
     author: "Vikram Rao, Wood Finish Specialist",
     excerpt:
       "Compare scratch hardness, dry times, clarity on pale oak, and odor control before finishing dining tables, wardrobes, and main doors.",
-    image: "/images/hero-interior.jpg",
-    relatedProductSlug: "amber-xt-2k-pu-wood",
+    image: "/images/hero-interior.webp",
+    relatedProductSlug: "duralux-synthetic",
     sections: [
       {
         heading: "When to choose 2-Pack Solvent PU",
         paragraphs: [
-          "Dining tables, kitchen cabinet fronts, and exterior main doors face constant abrasion, water rings, and UV sunlight. A two-component polyurethane system such as Amber XT 2K PU cross-links into a dense, heat-resistant shield available from dead matte to mirror gloss.",
+          "Dining tables, kitchen cabinet fronts, and exterior main doors face constant abrasion, water rings, and UV sunlight. A two-component polyurethane system cross-links into a dense, heat-resistant shield available from dead matte to mirror gloss.",
         ],
       },
       {
         heading: "When Waterborne PU wins indoors",
         paragraphs: [
-          "For occupied bedroom renovations, children's furniture, or quick weekend turnarounds, Amber AquaWood Waterborne PU dries in 25 minutes with virtually zero solvent fumes and preserves the raw pale tone of ash and birch.",
+          "For occupied bedroom renovations, children's furniture, or quick weekend turnarounds, ask about drying time and ventilation requirements before choosing a waterborne finish.",
         ],
       },
     ],
@@ -102,19 +102,19 @@ export const BLOG_POSTS: BlogPost[] = [
     author: "Amber Technical Desk",
     excerpt:
       "A practical walkthrough on measuring wall area, subtracting doors and windows, accounting for porous fresh plaster, and picking pack sizes.",
-    image: "/images/amber-buckets.jpg",
-    relatedProductSlug: "amber-grip-interior-primer",
+    image: "/images/amber-buckets.webp",
+    relatedProductSlug: "wall-smart-int-ext",
     sections: [
       {
         heading: "The role of primer in your final coverage",
         paragraphs: [
-          "Bare skim putty and fresh cement plaster drink up topcoat emulsion rapidly if left unprimed. Applying one coat of Amber Grip Interior Primer equalizes wall suction so your luxury topcoat achieves its full 135–150 sq.ft/L spread rate.",
+          "Bare skim putty and fresh cement plaster drink up topcoat emulsion rapidly if left unprimed. Wall Smart Int?Ext Cement Primer seals porous cement and reduces paint absorption.",
         ],
       },
       {
         heading: "Always batch-tint the whole room together",
         paragraphs: [
-          "Measure length, width, and ceiling height carefully—or use our interactive Paint Calculator—so all litres for a continuous wall are tinted in a single pack combination (e.g., 10L + 4L) rather than ordering an emergency 1L refill mid-project.",
+          "Measure length, width, and ceiling height carefully—or ask our dealer team—so all litres for a continuous wall are tinted in a single pack combination (e.g., 10L + 4L) rather than ordering an emergency 1L refill mid-project.",
         ],
       },
     ],

@@ -8,14 +8,14 @@ import { BRAND_INFO } from "@/data/company";
 export const metadata: Metadata = pageMetadata(
   "/about",
   "About Us",
-  "About Amber Paints in Manjeri, Malappuram, Kerala. Contact Amber Paint Industries for product and wholesale enquiries.",
+  "Learn how Amber Paints helps protect Kerala homes with exterior coatings, primers and finishes for surfaces exposed to sun and monsoon weather.",
 );
 
 const MILESTONES = [
   {
-    year: "Manjeri",
-    title: "Our Location",
-    detail: "Based on Salamath Road, Malamkulam, in Manjeri, Malappuram district.",
+    year: "Kerala",
+    title: "Protection for Kerala Weather",
+    detail: "Explore exterior finishes and surface preparation for strong sun and seasonal monsoon rain.",
   },
   {
     year: "Paints",
@@ -44,8 +44,8 @@ const QUALITY_STANDARDS = [
     detail: "Request current application instructions, coverage, and available pack sizes before ordering.",
   },
   {
-    title: "Check Your Colour",
-    detail: "Check a physical shade sample in your space before choosing your final colour.",
+    title: "Prepare the Surface",
+    detail: "Follow product guidance for surface preparation, primer, and drying to support a durable finish.",
   },
 ];
 
@@ -59,15 +59,15 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-6">
               <p className="text-xs font-semibold tracking-[0.2em] text-accent uppercase">
-                About Amber Paints · Manjeri, Kerala
+                About Amber Paints · Kerala
               </p>
               <h1 className="mt-3 font-serif text-4xl leading-[1.08] font-semibold tracking-tight text-foreground sm:text-5xl">
-                Colour begins here, in Manjeri.
+                Protection for Kerala living.
               </h1>
               <p className="mt-4 max-w-lg text-base leading-relaxed text-ink-muted">
-                {BRAND_INFO.legalName} is based in Manjeri, Malappuram, Kerala.
-                Contact us for paint product information, wholesale purchases,
-                and dealership enquiries.
+                Kerala&rsquo;s strong sun and seasonal monsoon put exterior surfaces through
+                a lot. Amber Paints offers emulsions, primers and protective coatings
+                to help care for walls, wood, metal and tile.
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <Link
@@ -105,8 +105,9 @@ export default function AboutPage() {
               Procoats Paint Industry
             </h2>
             <p className="mt-3 max-w-2xl leading-relaxed text-ink-muted">
-              Procoats Paint Industry manufactures Amber Paints in Malamkulam, Manjeri, Kerala.
-              The unit produces wall paints, primers and protective coatings for wood, metal and tiles.
+              Procoats Paint Industry manufactures Amber Paints in Kerala. The range
+              includes wall paints, primers and protective coatings for wood, metal
+              and tiles, with options for surfaces exposed to local weather.
             </p>
           </div>
         </div>
@@ -119,7 +120,7 @@ export default function AboutPage() {
               Get to Know Us
             </p>
             <h2 className="mt-2 font-serif text-3xl font-semibold text-foreground sm:text-4xl">
-              Amber Paints in Manjeri
+              Protection for Kerala homes and weather
             </h2>
           </div>
 

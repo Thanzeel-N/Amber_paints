@@ -12,7 +12,7 @@ import { ProductCard } from "@/components/ProductCard";
 export const metadata = pageMetadata(
   "/",
   "Amber Paints | Architectural & Protective Coatings",
-  "Discover wall paints, primers, industrial enamels and tile coatings made in Manjeri, Kerala. Explore Amber Paints products and colour previews.",
+  "Protect your Kerala home from sun and monsoon weather with Amber Paints exterior coatings, primers and durable finishes.",
 );
 
 const FEATURED_PRODUCTS = PRODUCTS.filter((p) => p.featured).slice(0, 4);
@@ -44,11 +44,11 @@ export default function HomePage() {
               <span className="h-0.5 w-8 bg-accent" /> About Amber Paints
             </p>
             <h2 id="home-about" className="mt-4 font-serif text-4xl leading-[1.05] font-semibold tracking-tight sm:text-5xl lg:text-6xl">
-              Colour made <br className="hidden lg:block" />
-              <span className="text-accent">in Manjeri.</span>
+              Protection <br className="hidden lg:block" />
+              <span className="text-accent">for Kerala weather.</span>
             </h2>
             <p className="mt-5 leading-relaxed text-ink-muted sm:text-lg">
-              Here in Kerala, we make paints for the walls inside your home and the surfaces that face the monsoon. Our range includes washable emulsions, primers and protective finishes for wood, metal and tiles.
+              From sun and rain exposed walls to wood, metal and tiled surfaces, explore emulsions, primers and protective coatings made to help protect your home through Kerala weather.
             </p>
             <Link href="/about" className="mt-7 inline-flex min-h-12 items-center gap-5 rounded-full bg-accent px-6 text-sm font-semibold text-white transition-colors hover:bg-accent-hover">
               About us <ArrowRight className="size-4" />
@@ -128,7 +128,7 @@ export default function HomePage() {
           <div className="grid grid-cols-1 items-center gap-10 overflow-hidden rounded-2xl border border-border-subtle bg-background p-8 sm:p-12 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <p className="text-xs font-semibold tracking-[0.18em] text-accent uppercase">
-                Amber Paints · Manjeri, Kerala
+                Amber Paints · Kerala
               </p>
               <h2 className="mt-2 font-serif text-3xl font-semibold text-foreground sm:text-4xl">
                 Painting your home or stocking Amber Paints in your store?

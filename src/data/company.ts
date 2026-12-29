@@ -40,7 +40,7 @@ export interface CareerOpening {
 export const BRAND_INFO = {
   "name": "Amber Paints",
   "legalName": "Amber Paint Industries",
-  "tagline": "Paints from Manjeri, Kerala",
+  "tagline": "Protection for Kerala weather",
   "email": "paints.amber@gmail.com",
   "supportEmail": "paints.amber@gmail.com",
   "dealerEmail": "paints.amber@gmail.com",
@@ -57,7 +57,7 @@ export function getWhatsAppUrl(message: string): string {
 }
 export const COMPANY_STATS: { label: string; value: string }[] = [];
 export const COMPANY_PILLARS: CompanyPillar[] = [
-  { title: "Based in Manjeri", description: "Amber Paint Industries is based on Salamath Road in Manjeri, Malappuram, Kerala.", metric: "Manjeri, Kerala", iconName: "layers" },
+  { title: "Protection for Kerala Weather", description: "Explore exterior finishes and surface preparation for strong sun and seasonal monsoon rain.", metric: "Kerala Weather", iconName: "layers" },
   { title: "Product Enquiries", description: "Contact Amber Paints to discuss your surface, preferred finish, and current product availability.", metric: "Contact Amber Paints", iconName: "sparkles" },
   { title: "Trade Enquiries", description: "For wholesale purchases or dealership enquiries, contact the business directly in Manjeri.", metric: "Direct Contact", iconName: "shield" },
 ];

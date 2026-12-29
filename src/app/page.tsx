@@ -1,5 +1,4 @@
 import { pageMetadata } from "@/data/site";
-import { PaintPreloader } from "@/components/PaintPreloader";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
@@ -24,7 +23,6 @@ export default function HomePage() {
   return (
     <div className="flex flex-col">
       {/* 1. Multi-Image Scrolling Full-Width Minimal Hero */}
-      <PaintPreloader />
       <HeroSlider />
 
       {/* 2. Branded Product Categories (Interactive directory) */}

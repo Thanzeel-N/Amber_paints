@@ -8,10 +8,10 @@
   --border-subtle: #E6E6E8;
   --primary: #646469;
   --secondary: #737378;
-  --accent: #A31D20;
-  --accent-hover: #801619;
-  --accent-warm: #BD3034;
-  --accent-soft: #FFF1F1;
+  --accent: #39217F;
+  --accent-hover: #2D1968;
+  --accent-warm: #59439A;
+  --accent-soft: #F1EEFA;
   --ink-muted: #535358;
   --destructive: #DC2626;
 }
@@ -53,12 +53,6 @@ body {
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
-}
-
-@media (scripting: none), (prefers-reduced-motion: reduce) {
-  .amber-intro {
-    display: none;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

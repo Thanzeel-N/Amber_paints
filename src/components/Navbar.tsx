@@ -59,7 +59,7 @@ export function Navbar() {
             href="/"
             className="flex items-center gap-2.5 rounded-full py-1 pr-3 pl-1 transition-opacity hover:opacity-85"
           >
-            <Image src="/amber-paints.svg" alt="Amber Paints" width={134} height={42} className="h-auto w-28 sm:w-[134px]" />
+            <Image src="/amber-paints.svg?v=2" alt="Amber Paints" width={134} height={42} className="h-auto w-28 sm:w-[134px]" />
           </Link>
 
           {/* Center: Minimal Pill Links */}

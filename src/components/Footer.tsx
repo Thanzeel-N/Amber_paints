@@ -45,7 +45,7 @@ export function Footer() {
         <div className="grid grid-cols-2 gap-x-5 gap-y-9 py-12 sm:gap-x-9 lg:grid-cols-[1.45fr_0.85fr_0.9fr_1.1fr] lg:py-16">
           <div className="col-span-2 sm:col-span-1 lg:col-auto">
             <Link href="/" className="inline-block">
-              <Image src="/amber-paints.svg" alt="Amber Paints" width={165} height={52} />
+              <Image src="/amber-paints.svg?v=2" alt="Amber Paints" width={165} height={52} />
             </Link>
             <address className="mt-4 max-w-72 text-sm leading-6 text-ink-muted not-italic">
               {BRAND_INFO.hqAddress}
